@@ -15,6 +15,21 @@ describe('moment-timezone plugin', () => {
     expect(transform).toBeDefined();
     expect(result).toBeDefined();
   });
+
+  it.each`
+    startYear    | endYear      | expectedLength
+    ${undefined} | ${undefined} | ${6936}
+    ${2025}      | ${undefined} | ${5975}
+    ${undefined} | ${1950}      | ${844}
+    ${2023}      | ${2025}      | ${783}
+  `('We should return a valid plugin', ({ startYear, endYear, expectedLength }) => {
+    const plugin = momentTimezonePlugin({ zones: ['America/Los_Angeles'], startYear, endYear });
+    const transform = plugin.transform as Transform;
+    const result = transform('', 'moment-timezone/data/packed/latest.json');
+
+    expect(result.length).toEqual(expectedLength);
+  });
+
   it('We should only include one zone', () => {
     const result = transformMomentTimezone(['America/Los_Angeles']);
     if (result === undefined) {
@@ -54,7 +69,7 @@ describe('moment-timezone plugin', () => {
     expect(result.zones.length).toEqual(1);
     expect(result.links.length).toEqual(1);
     expect(result.countries.length).toEqual(1);
-    expect(zone.offsets.length).toEqual(3);
+    expect(zone.offsets.length).toEqual(977);
   });
   it('We should be able to use just a zone', () => {
     const result = transformMomentTimezone(['America/Los_Angeles'], undefined, undefined);

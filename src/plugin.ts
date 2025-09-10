@@ -25,8 +25,8 @@ export function momentTimezonePlugin(options: {
 
 export function transformMomentTimezone(
   tz: string[] | undefined = [],
-  startYear?: number,
-  endYear?: number | undefined,
+  startYear: number = -Infinity,
+  endYear: number = Infinity,
 ) {
   const tzdata = require('moment-timezone/data/packed/latest.json');
   const utils = require('moment-timezone/moment-timezone-utils');
